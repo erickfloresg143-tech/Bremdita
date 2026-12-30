@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1b1a23 0%, #2d2536 50%, #19141d 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #f5f2f7;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 32px 24px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+      opacity: 0.9;
+    }
+
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #f0e9f5;
+      margin-bottom: 28px;
+      font-weight: 400;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+      margin-bottom: 24px;
+    }
+
+    .songs-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 247, 0.6);
+      margin-bottom: 16px;
+    }
+
+    .track-container {
+      margin-bottom: 18px;
+    }
+
+    .track-container iframe {
+      border-radius: 12px;
+      width: 100%;
+      height: 80px;
+      border: none;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background-color: #1db954;
+      color: #121212;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: #1ed760;
+      transform: translateY(-1px);
+    }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 0.8rem;
+      color: rgba(245, 242, 247, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="icon">🤍</div>
+
+    <p class="message">
+      Lamento que las cosas terminaran de la forma en las que terminaron,
+      gracias por hacer mi vida más feliz por unos momentos.
+      Que Dios te bendiga hoy y siempre, corazón precioso.
+    </p>
+
+    <div class="divider"></div>
+    <p class="songs-label">Dos canciones para ti</p>
+
+    <div class="track-container">
+      <iframe
+        src="https://open.spotify.com/embed/track/2FSYfKAApea3U42phhBOIc?utm_source=generator&theme=0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+      <a
+        class="btn"
+        href="https://open.spotify.com/track/2FSYfKAApea3U42phhBOIc"
+        target="_blank"
+        rel="noopener noreferrer">
+        Abrir canción 1 en Spotify
+      </a>
+    </div>
+
+    <div class="track-container">
+      <iframe
+        src="https://open.spotify.com/embed/track/5GmZtQFlzYvFwPSFrum49Y?utm_source=generator&theme=0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+      <a
+        class="btn"
+        href="https://open.spotify.com/track/5GmZtQFlzYvFwPSFrum49Y"
+        target="_blank"
+        rel="noopener noreferrer">
+        Abrir canción 2 en Spotify
+      </a>
+    </div>
+
+    <div class="footer">Con cariño</div>
+  </main>
+</body>
+</html>
