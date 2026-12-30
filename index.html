@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Con todo mi cariño</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #fdf6f2;
+      --bg-bottom: #f3e4df;
+      --card: rgba(255, 252, 250, 0.9);
+      --border: rgba(168, 114, 108, 0.22);
+      --text: #3a2a2c;
+      --muted: #7a5c5e;
+      --accent: #b85d68;
+      --accent-soft: #f7e6e8;
+      --spotify: #1db954;
+      --spotify-hover: #17a349;
+      --shadow: 0 24px 60px rgba(92, 52, 56, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(235, 185, 182, 0.45), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(227, 194, 165, 0.45), transparent 50%),
+        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      overflow-x: hidden;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 26px 30px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      animation: fadeUp 0.7s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .top-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .top-badge::before,
+    .top-badge::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: rgba(184, 93, 104, 0.35);
+    }
+
+    .message {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.55rem;
+      line-height: 1.48;
+      text-align: center;
+      color: var(--text);
+      margin-bottom: 26px;
+      font-weight: 500;
+    }
+
+    .message em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .tracks {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .track-card {
+      background: var(--accent-soft);
+      border: 1px solid rgba(184, 93, 104, 0.16);
+      border-radius: 20px;
+      padding: 12px;
+    }
+
+    .track-card iframe {
+      display: block;
+      width: 100%;
+      height: 80px;
+      border: none;
+      border-radius: 12px;
+    }
+
+    .btn-wrap {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--spotify);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn:hover {
+      background: var(--spotify-hover);
+      transform: translateY(-1px);
+    }
+
+    .meet-box {
+      background: linear-gradient(180deg, rgba(247, 230, 232, 0.7), rgba(252, 241, 236, 0.9));
+      border: 1px solid rgba(184, 93, 104, 0.24);
+      border-radius: 22px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .meet-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .meet-arena {
+      position: relative;
+      min-height: 112px;
+      width: 100%;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px dashed rgba(184, 93, 104, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    .choice-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 24px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .btn-yes {
+      position: relative;
+      z-index: 2;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(184, 93, 104, 0.3);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-yes:hover {
+      background: #9f4b56;
+      transform: scale(1.05);
+    }
+
+    .btn-no {
+      position: absolute;
+      left: 58%;
+      top: 56%;
+      z-index: 3;
+      background: #ffffff;
+      color: var(--muted);
+      border: 1px solid rgba(122, 92, 94, 0.3);
+      box-shadow: 0 6px 16px rgba(58, 42, 44, 0.08);
+      transition: left 0.14s ease-out, top 0.14s ease-out;
+    }
+
+    .yes-reply {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid rgba(184, 93, 104, 0.28);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      animation: popIn 0.35s ease both;
+    }
+
+    .yes-reply.show {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .float-heart {
+      position: fixed;
+      bottom: -40px;
+      font-size: var(--size, 24px);
+      animation: riseHeart var(--dur, 2.8s) ease-out forwards;
+      filter: drop-shadow(0 6px 12px rgba(184, 93, 104, 0.25));
+    }
+
+    @keyframes riseHeart {
+      0% {
+        opacity: 0;
+        transform: translateY(0) translateX(0) scale(0.7) rotate(0deg);
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-105vh) translateX(var(--drift, 40px)) scale(1.25) rotate(var(--spin, 24deg));
+      }
+    }
+
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="top-badge">Para ti</div>
+
+    <p class="message">
+      Lamento que las cosas terminaran de la forma en las que terminaron, gracias por hacer mi vida más feliz por unos momentos. Que Dios te bendiga hoy y siempre, <em>corazón precioso</em>.
+    </p>
+
+    <div class="ornament">Dos canciones</div>
+
+    <section class="tracks" aria-label="Canciones dedicadas">
+      <div class="track-card">
+        <iframe
+          src="https://open.spotify.com/embed/track/2FSYfKAApea3U42phhBOIc?utm_source=generator&theme=0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Canción 1 en Spotify">
+        </iframe>
+        <div class="btn-wrap">
+          <a
+            class="btn"
+            href="https://open.spotify.com/track/2FSYfKAApea3U42phhBOIc"
+            target="_blank"
+            rel="noopener noreferrer">
+            Escuchar canción 1 en Spotify
+          </a>
+        </div>
+      </div>
+
+      <div class="track-card">
+        <iframe
+          src="https://open.spotify.com/embed/track/5GmZtQFlzYvFwPSFrum49Y?utm_source=generator&theme=0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Canción 2 en Spotify">
+        </iframe>
+        <div class="btn-wrap">
+          <a
+            class="btn"
+            href="https://open.spotify.com/track/5GmZtQFlzYvFwPSFrum49Y"
+            target="_blank"
+            rel="noopener noreferrer">
+            Escuchar canción 2 en Spotify
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="meet-box" aria-label="Pregunta para vernos">
+      <p class="meet-title">¿Nos podemos ver físicamente?</p>
+      <div class="meet-arena" id="meetArena">
+        <button type="button" class="choice-btn btn-yes" id="btnYes">Sí</button>
+        <button type="button" class="choice-btn btn-no" id="btnNo" tabindex="-1">No</button>
+      </div>
+      <div class="yes-reply" id="yesReply">
+        ¡Sabía que dirías que sí! Avísame cuándo y dónde nos vemos.
+      </div>
+    </section>
+
+    <p class="footer">Con amor, siempre</p>
+  </main>
+
+  <script>
+    (function () {
+      const arena = document.getElementById("meetArena");
+      const btnNo = document.getElementById("btnNo");
+      const btnYes = document.getElementById("btnYes");
+      const yesReply = document.getElementById("yesReply");
+      const fxLayer = document.getElementById("fxLayer");
+
+      let dodgeCount = 0;
+      let accepted = false;
+      let lastMoveAt = 0;
+
+      function moveNoButton() {
+        if (accepted) return;
+        const pad = 8;
+        const maxX = Math.max(pad, arena.clientWidth - btnNo.offsetWidth - pad);
+        const maxY = Math.max(pad, arena.clientHeight - btnNo.offsetHeight - pad);
+
+        const currentLeft = parseFloat(btnNo.style.left) || arena.clientWidth * 0.58;
+        const currentTop = parseFloat(btnNo.style.top) || arena.clientHeight * 0.56;
+
+        let nextX = pad + Math.random() * (maxX - pad);
+        let nextY = pad + Math.random() * (maxY - pad);
+
+        if (Math.hypot(nextX - currentLeft, nextY - currentTop) < 55) {
+          nextX = maxX - nextX + pad;
+          nextY = maxY - nextY + pad;
+        }
+
+        btnNo.style.left = `${Math.min(maxX, Math.max(pad, nextX))}px`;
+        btnNo.style.top = `${Math.min(maxY, Math.max(pad, nextY))}px`;
+
+        dodgeCount += 1;
+        const scale = Math.min(1.28, 1 + dodgeCount * 0.04);
+        btnYes.style.transform = `scale(${scale})`;
+      }
+
+      function dodgeSafely(e) {
+        if (accepted) return;
+        const now = Date.now();
+        if (now - lastMoveAt < 120) return;
+        lastMoveAt = now;
+
+        if (e) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+        moveNoButton();
+      }
+
+      ["pointerenter", "pointerdown", "touchstart", "focus", "click"].forEach((evt) => {
+        btnNo.addEventListener(evt, dodgeSafely, { passive: false });
+      });
+
+      arena.addEventListener(
+        "touchmove",
+        (e) => {
+          if (accepted || !e.touches.length) return;
+          const touch = e.touches[0];
+          const rect = btnNo.getBoundingClientRect();
+          const margin = 26;
+          const nearX = touch.clientX >= rect.left - margin && touch.clientX <= rect.right + margin;
+          const nearY = touch.clientY >= rect.top - margin && touch.clientY <= rect.bottom + margin;
+          if (nearX && nearY) {
+            dodgeSafely(e);
+          }
+        },
+        { passive: false }
+      );
+
+      function launchHeartsBurst(count) {
+        const glyphs = ["❤️", "💖", "✨", "🫶", "🌹", "💕"];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("span");
+          el.className = "float-heart";
+          el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+          el.style.left = `${Math.random() * 100}%`;
+          el.style.setProperty("--size", `${20 + Math.random() * 20}px`);
+          el.style.setProperty("--dur", `${2.2 + Math.random() * 1.8}s`);
+          el.style.setProperty("--drift", `${(Math.random() - 0.5) * 160}px`);
+          el.style.setProperty("--spin", `${(Math.random() - 0.5) * 70}deg`);
+          el.style.animationDelay = `${Math.random() * 0.45}s`;
+          fxLayer.appendChild(el);
+          setTimeout(() => el.remove(), 4500);
+        }
+      }
+
+      btnYes.addEventListener("click", () => {
+        accepted = true;
+        btnNo.style.display = "none";
+        btnYes.style.transform = "scale(1.06)";
+        yesReply.classList.add("show");
+        launchHeartsBurst(38);
+        setTimeout(() => launchHeartsBurst(20), 650);
+      });
+    })();
+  </script>
+</body>
+</html>
